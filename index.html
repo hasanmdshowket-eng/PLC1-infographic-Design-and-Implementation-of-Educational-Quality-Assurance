@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Quality Assurance (PDCA) at CHS — A1/A2 Summary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lora', serif;
+            background-color: #0d1b2a; /* Deep blue background */
+            color: #e0e1dd; /* Off-white text */
+        }
+        .section-title {
+            @apply text-3xl md:text-4xl font-bold text-green-300 mb-4 text-center;
+        }
+        .card {
+            @apply bg-[#1b263b]/60 p-6 rounded-xl shadow-lg border border-gray-700 transition-all duration-300 hover:shadow-green-300/20 hover:border-green-400 hover:-translate-y-1;
+        }
+        .icon {
+            @apply w-12 h-12 mb-4 text-green-300;
+        }
+        /* Animation for elements scrolling into view */
+        .reveal {
+            position: relative;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: 1s all ease;
+        }
+        .reveal.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* PDCA Cycle Styling */
+        .pdca-cycle {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 2rem auto;
+        }
+        .pdca-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background-color: #415a77;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            color: #e0e1dd;
+            z-index: 10;
+            border: 2px solid #778da9;
+        }
+        .pdca-segment {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .pdca-segment .segment-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            border: 4px solid #0d1b2a;
+        }
+        .plan { top: 0; left: 0; background-color: #0077b6; border-top-left-radius: 100%; }
+        .do { top: 0; right: 0; background-color: #00b4d8; border-top-right-radius: 100%; }
+        .check { bottom: 0; right: 0; background-color: #90e0ef; border-bottom-right-radius: 100%; }
+        .act { bottom: 0; left: 0; background-color: #caf0f8; border-bottom-left-radius: 100%; }
+        .plan .segment-content, .do .segment-content { color: #fff; }
+        .check .segment-content, .act .segment-content { color: #0d1b2a; }
+        .plan .segment-content { top: 30%; left: 30%;}
+        .do .segment-content { top: 30%; right: 30%;}
+        .check .segment-content { bottom: 30%; right: 30%;}
+        .act .segment-content { bottom: 30%; left: 30%;}
+
+        .pdca-segment:hover {
+            transform: scale(1.05);
+            z-index: 5;
+            filter: brightness(1.1);
+        }
+        
+        /* Timeline styles */
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 2.5rem;
+            border-left: 2px solid #415a77;
+        }
+        .timeline-item:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -0.7rem;
+            top: 0.25rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 50%;
+            background-color: #415a77;
+            border: 3px solid #0d1b2a;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover .timeline-dot {
+            background-color: #90e0ef;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section -->
+    <header class="py-12 bg-[#1b263b]/70 border-b-2 border-gray-700">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-green-300 font-semibold">Module 6 – 001 (ENG): Design and Implementation of Educational Quality Assurance</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight mt-2">
+                Educational Quality Assurance <span class="text-green-300">(PDCA)</span> at CHS
+            </h1>
+            <p class="mt-4 text-lg text-gray-400">MD Showket Hasan | SMBP (Science–Math Bilingual Program) | Chalermkwansatree School | 22 July 2025</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-16 space-y-24">
+
+        <!-- Overview Section -->
+        <section class="reveal text-center max-w-4xl mx-auto">
+             <h2 class="section-title">Overview</h2>
+             <p class="text-lg text-gray-300 leading-relaxed">
+                 This brief synthesizes A1 (appropriateness of the school’s educational quality framework) and A2 (my teacher action ensuring standards are met). It is grounded in Chalermkwansatree School’s PDCA cycle and the SMBP bilingual STEM context.
+             </p>
+        </section>
+
+        <!-- Section A1: Framework Fit -->
+        <section class="reveal">
+            <h2 class="section-title">A1: Why the CHS Quality Framework Fits Our Context</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                <div class="card"><h3 class="text-xl font-bold text-white mb-2">PDCA Operating System</h3><p class="text-gray-400">Annual curriculum revision, evidence use, and continuous improvement are embedded in routines.</p></div>
+                <div class="card"><h3 class="text-xl font-bold text-white mb-2">Policy Alignment</h3><p class="text-gray-400">Based on the Thai Core Curriculum, with adaptations informed by local needs and teacher feedback.</p></div>
+                <div class="card"><h3 class="text-xl font-bold text-white mb-2">Pathway Fit</h3><p class="text-gray-400">Standards are operationalized across Regular, SMTE, EP, and SMBP programs with clear objectives.</p></div>
+                <div class="card"><h3 class="text-xl font-bold text-white mb-2">Clear Benchmarks</h3><p class="text-gray-400">Outcomes across 8 Learning Areas, 5 Key Competencies, 8 Desirable Characteristics, and Literacy.</p></div>
+                <div class="card"><h3 class="text-xl font-bold text-white mb-2">Pedagogical Match</h3><p class="text-gray-400">Active Learning and Google Classroom support bilingual, technology-enabled hybrid instruction.</p></div>
+                <div class="card"><h3 class="text-xl font-bold text-white mb-2">Evidence Ecosystem</h3><p class="text-gray-400">Data flows from classroom assessment to school reviews to O-NET for external calibration.</p></div>
+            </div>
+        </section>
+
+        <!-- Section 2: PDCA Cycle -->
+        <section class="reveal">
+            <h2 class="section-title">PDCA Snapshot</h2>
+            <div class="lg:flex items-center justify-center gap-12 mt-12">
+                <div class="pdca-cycle flex-shrink-0">
+                    <div class="pdca-center">PDCA CYCLE</div>
+                    <div id="plan-segment" class="pdca-segment plan"><div class="segment-content">P</div></div>
+                    <div id="do-segment" class="pdca-segment do"><div class="segment-content">D</div></div>
+                    <div id="check-segment" class="pdca-segment check"><div class="segment-content">C</div></div>
+                    <div id="act-segment" class="pdca-segment act"><div class="segment-content">A</div></div>
+                </div>
+                <div class="mt-8 lg:mt-0 w-full">
+                    <div id="plan-details" class="pdca-details card"><h3 class="text-2xl font-bold text-[#0077b6] mb-3">PLAN: Foundations</h3><ul class="list-disc list-inside space-y-2 text-gray-300"><li>Curriculum handbook revised yearly with MoE core & community needs.</li><li>Benchmarks set for outcomes, literacy, and analytical thinking.</li><li>Program design per pathway: objectives, learning plans, assessment.</li><li>Mandated pedagogy: Active Learning & tech integration.</li></ul></div>
+                    <div id="do-details" class="pdca-details card hidden"><h3 class="text-2xl font-bold text-[#00b4d8] mb-3">DO: Implementation</h3><ul class="list-disc list-inside space-y-2 text-gray-300"><li>Instruction aligned to outcomes & Active Learning routines.</li><li>Student development via Guidance, clubs, and service learning.</li><li>Administration and support for admissions, timetabling, resources.</li><li>On-site hybrid model ensures learning continuity.</li></ul></div>
+                    <div id="check-details" class="pdca-details card hidden"><h3 class="text-2xl font-bold text-[#90e0ef] text-gray-800 mb-3">CHECK: Multi-layered Assessment</h3><ul class="list-disc list-inside space-y-2 text-gray-300"><li>Classroom: Projects, portfolios, and authentic tasks.</li><li>School: Term and annual reviews of attainment and effectiveness.</li><li>Competency lenses: 8 Learning Areas, 5 Key Competencies.</li><li>External benchmark: O-NET used for calibration.</li></ul></div>
+                    <div id="act-details" class="pdca-details card hidden"><h3 class="text-2xl font-bold text-gray-800 mb-3">ACT: Improvement Actions</h3><ul class="list-disc list-inside space-y-2 text-gray-300"><li>Targeted remedial teaching (การสอนซ่อมเสริม).</li><li>Curriculum treated as a living document (ฉบับปรับปรุง).</li><li>Feedback loops to teachers to adjust strategies and pacing.</li><li>Close the loop via PLCs and next-cycle planning.</li></ul></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section A2: Teacher Action Plan -->
+        <section class="reveal">
+            <h2 class="section-title">A2: Teacher Action — Bilingual Science Communication Project</h2>
+            <div class="card mb-12">
+                <h3 class="text-2xl font-bold text-white mb-2">Purpose</h3>
+                <p class="text-lg text-gray-300 leading-relaxed">To move students from passive receivers to active science communicators in English, directly supporting CHS Key Competencies (Communication, Thinking) and the goal of communicating in at least two languages.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-5 gap-8 items-start">
+                <!-- SMART Goals -->
+                <div class="lg:col-span-2 space-y-6">
+                    <h3 class="text-2xl font-semibold text-white text-center">SMART Success Target</h3>
+                    <div class="card"><p><span class="font-bold text-green-300">Specific:</span> Deliver a 5-min English presentation + 2-min Q&A on a syllabus topic.</p></div>
+                    <div class="card"><p><span class="font-bold text-green-300">Measurable:</span> ≥90% correctly use ≥10 technical terms & achieve Proficient+ on the rubric.</p></div>
+                    <div class="card"><p><span class="font-bold text-green-300">Achievable:</span> Embedded in units with scaffolding and peer review.</p></div>
+                    <div class="card"><p><span class="font-bold text-green-300">Relevant:</span> Aligns with SMBP aims and CHS vision for bilingual STEM graduates.</p></div>
+                    <div class="card"><p><span class="font-bold text-green-300">Time-bound:</span> Completed over four weeks within one term.</p></div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="lg:col-span-3 card">
+                    <h3 class="text-2xl font-semibold text-white mb-6">4-Week Implementation Plan</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><h4 class="text-lg font-semibold text-green-300">Week 1: Foundation</h4><p class="text-gray-400">Choose topic, use curated English sources, get topic approval.</p></div>
+                        <div class="timeline-item"><h4 class="text-lg font-semibold text-green-300">Week 2: Scaffolding</h4><p class="text-gray-400">Mini-workshop on presentations; create storyboard and vocabulary log.</p></div>
+                        <div class="timeline-item"><h4 class="text-lg font-semibold text-green-300">Week 3: Develop & Review</h4><p class="text-gray-400">Draft slides and script; use peer-review checklist; get teacher feedback.</p></div>
+                        <div class="timeline-item"><h4 class="text-lg font-semibold text-green-300">Week 4: Present & Reflect</h4><p class="text-gray-400">Live talk and Q&A (English only); self/peer reflections on growth.</p></div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Assessment & Artifacts -->
+            <div class="grid md:grid-cols-2 gap-8 mt-12">
+                <div class="card">
+                    <h3 class="text-2xl font-semibold text-white mb-4">Assessment & Standards</h3>
+                    <ul class="list-disc list-inside space-y-3 text-gray-300">
+                        <li><span class="font-bold">Rubric:</span> Scientific Accuracy (40%), Language (30%), Presentation (20%), Q&A (10%).</li>
+                        <li><span class="font-bold">Standards:</span> Maps to Key Competencies #1 (Communication) & #2 (Thinking).</li>
+                        <li><span class="font-bold">Evidence:</span> Rubric scores, vocabulary checklists, peer-review notes, reflections.</li>
+                        <li><span class="font-bold">Success:</span> ≥90% reach Proficient+ and meet vocabulary targets.</li>
+                    </ul>
+                </div>
+                 <div class="card">
+                    <h3 class="text-2xl font-semibold text-white mb-4">Artifacts for PLCs</h3>
+                    <ul class="list-disc list-inside space-y-3 text-gray-300">
+                        <li>Student-friendly presentation rubric.</li>
+                        <li>Peer-review checklist (clarity, accuracy, visuals).</li>
+                        <li>Slide template and vocabulary log.</li>
+                        <li>Student reflection form on content and English use.</li>
+                        <li>PLC follow-up to analyze trends and refine scaffolds.</li>
+                    </ul>
+                </div>
+            </div>
+             <div class="card mt-8 text-center bg-green-900/50 border-green-500">
+                 <h3 class="text-xl font-bold text-white">Close the Loop</h3>
+                 <p class="text-gray-300 mt-2">Use project data to inform the next PDCA cycle — adjust unit plans, refresh vocabulary scaffolds, and set realistic improvement targets for the following term.</p>
+             </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-[#1b263b]/70 mt-16 border-t-2 border-gray-700">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; 2025 CHS Quality Assurance Infographic | Chalermkwansatree School</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script for reveal on scroll animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        document.addEventListener('DOMContentLoaded', reveal);
+
+        // Script for PDCA Cycle Interaction
+        const segments = { plan: document.getElementById('plan-segment'), do: document.getElementById('do-segment'), check: document.getElementById('check-segment'), act: document.getElementById('act-segment') };
+        const details = { plan: document.getElementById('plan-details'), do: document.getElementById('do-details'), check: document.getElementById('check-details'), act: document.getElementById('act-details') };
+        const allDetails = document.querySelectorAll('.pdca-details');
+
+        function showDetails(segmentName) {
+            allDetails.forEach(detail => detail.classList.add('hidden'));
+            if (details[segmentName]) details[segmentName].classList.remove('hidden');
+        }
+
+        Object.keys(segments).forEach(key => {
+            segments[key].addEventListener('mouseover', () => showDetails(key));
+            segments[key].addEventListener('click', () => showDetails(key));
+        });
+        
+        showDetails('plan'); // Set initial state
+    </script>
+</body>
+</html>
+
